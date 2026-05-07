@@ -1,0 +1,26 @@
+table UltimaAtualizacao
+	lineageTag: 144cb967-8be9-47a7-bfb8-eb7df643645d
+
+	column UltimaAtualizacao
+		dataType: string
+		lineageTag: a7c2d5cd-7e79-4947-9923-64682956a035
+		summarizeBy: none
+		sourceColumn: UltimaAtualizacao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UltimaAtualizacao = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(
+				        {"UltimaAtualizacao"},
+				        {{DateTime.LocalNow()}}
+				    )
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

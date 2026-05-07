@@ -1,0 +1,39 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dCalendario","dataset","_medidas_relatorio","Tabela 2 (TIMS)","_medidasRadiometricas","_medidasR226","_medidas_µSv/h","Tabela 1 (Macaé)","Medidas para análise de correlação Ra-226 vs Taxa de Dose","_regressaoLinear","Doses_Historico","Doses_Recente","Dose_Final","UltimaAtualizacao"]
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_7b28cea2-265d-4da6-8a74-155f1fd42e9d
+ref table dCalendario
+ref table dataset
+ref table LocalDateTable_73b4084a-5e29-44a9-a787-e4eb31884a03
+ref table LocalDateTable_3916c78b-5e57-465d-b158-e74531983e5c
+ref table _medidas_relatorio
+ref table 'Tabela 2 (TIMS)'
+ref table _medidasR226
+ref table _medidas_µSv/h
+ref table 'Tabela 1 (Macaé)'
+ref table 'Medidas para análise de correlação Ra-226 vs Taxa de Dose'
+ref table LocalDateTable_054bb59e-aa96-4691-8074-56904bf2ed18
+ref table _regressaoLinear
+ref table Doses_Historico
+ref table Doses_Recente
+ref table Dose_Final
+ref table LocalDateTable_4e3002a6-5004-4ba4-9da6-eed0ef7d3fad
+ref table LocalDateTable_f702d02c-dc65-43af-aab9-5a51543ef1d4
+ref table LocalDateTable_533487cd-bb1e-4def-b91f-35f4bb3889c8
+ref table UltimaAtualizacao
+
+ref cultureInfo pt-BR
+

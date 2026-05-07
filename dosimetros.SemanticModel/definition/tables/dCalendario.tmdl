@@ -1,0 +1,196 @@
+table dCalendario
+	lineageTag: 5e607ecd-3c58-4ee3-befe-475b4cddfb2e
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 03a3f82c-4632-4fb8-a394-80fa9f556160
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f172755-c83e-450f-b23d-753d68a4900d
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fc932903-5473-4f3d-9dde-b7e39b4073a6
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: ceba02eb-3b85-45c2-8bb4-8f6bdb8ca00c
+			defaultHierarchy: LocalDateTable_054bb59e-aa96-4691-8074-56904bf2ed18.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Mês Num'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d0c7efc-b69e-4240-a0a3-ee8a101e41d3
+		summarizeBy: sum
+		sourceColumn: Mês Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: 710b169e-8f4a-4969-a196-01b5926a8859
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Abrev'
+		dataType: string
+		lineageTag: 3d976126-8d04-451c-a9dd-82801ede57aa
+		summarizeBy: none
+		sourceColumn: Mês Abrev
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês/Ano
+		dataType: string
+		lineageTag: 6ca3d8e5-c1cd-4827-a15f-bfecb92ef883
+		summarizeBy: none
+		sourceColumn: Mês/Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês/Ano Num'
+		dataType: int64
+		formatString: 0
+		lineageTag: 376171bc-1ed7-477b-8914-84f9c4bb8d26
+		summarizeBy: sum
+		sourceColumn: Mês/Ano Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year'
+		dataType: string
+		lineageTag: 77745f19-a49f-4d5f-99ec-f6b0e4ef4126
+		summarizeBy: none
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Quarter'
+		dataType: string
+		lineageTag: fe0fdf35-dbc6-44cc-bf02-e359a5b005f4
+		summarizeBy: none
+		sourceColumn: Fiscal Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Month Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 569257bc-47f6-4c3a-979b-27d6057287dc
+		summarizeBy: sum
+		sourceColumn: Fiscal Month Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Month/Year Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: fc3398fa-6d5d-4839-adc8-5ba34e40121e
+		summarizeBy: sum
+		sourceColumn: Fiscal Month/Year Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Safra'
+		dataType: string
+		lineageTag: e1292ff1-0223-4c27-867a-d774d03de4b0
+		summarizeBy: none
+		sourceColumn: Ano Safra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trimestre Safra'
+		dataType: int64
+		formatString: 0
+		lineageTag: 80c33a63-bfbd-4819-acf9-a26524b7432d
+		summarizeBy: sum
+		sourceColumn: Trimestre Safra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Safra'
+		dataType: int64
+		formatString: 0
+		lineageTag: 667b0002-c06b-462b-8e26-acd1efc0b03c
+		summarizeBy: sum
+		sourceColumn: Mês Safra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês/Ano Safra Num'
+		dataType: int64
+		formatString: 0
+		lineageTag: ffd1c658-0411-4dc4-abc1-134aa780f479
+		summarizeBy: sum
+		sourceColumn: Mês/Ano Safra Num
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = m
+		mode: import
+		source = ```
+				let
+				    // Idioma dos nomes de mês a serem usados.
+				    Idioma = "pt-BR",
+				
+				    // Mês em que o ano fiscal/safra se inicia. Caso o conceito não se aplique, remova essa etapa, bem como as etapas que criam colunas de ano fiscal/safra.
+				    MesInicio = 10,
+				
+				    // Referência de data mínima. Pode ser uma data fixa (em formato de lista) ou uma referência de coluna.
+				    FonteMin = {#date(2002,1,1)},
+				
+				    // Referência de data máxima. Pode ser uma data fixa (em formato de lista) ou uma referência de coluna.
+				    FonteMax = {Date.EndOfYear(Date.From(DateTime.LocalNow()))},
+				    
+				    // Por padrão, cria uma lista que se inicia no início do ano da menor data existente na etapa FonteMin e termina no fim do ano da maior data existente na etapa FonteMax. 
+				    //Faça as adaptações necessárias para seu projeto.
+				    #"Criando Lista de Datas" = List.Dates(List.Min(FonteMin),Number.From(Date.EndOfYear(List.Max(FonteMax))-Date.StartOfYear(List.Min(FonteMin)))+1,#duration(1,0,0,0)),
+				    #"Convertido para Tabela" = Table.FromList(#"Criando Lista de Datas", Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Convertido para Tabela",{{"Column1", "Data"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Data", type date}}),
+				    Ano = Table.AddColumn(#"Tipo Alterado", "Ano", each Date.Year([Data]), Int64.Type),
+				    Trimestre = Table.AddColumn(Ano, "Trimestre", each Date.QuarterOfYear([Data]), Int64.Type),
+				    Mês = Table.AddColumn(Trimestre, "Mês Num", each Date.Month([Data]), Int64.Type),
+				    #"Nome do Mês" = Table.AddColumn(Mês, "Mês", each Date.MonthName([Data], Idioma), type text),
+				    #"Nome do Mês Abreviado" = Table.AddColumn(#"Nome do Mês", "Mês Abrev", each Text.Start([Mês], 3), type text),
+				    #"Mês/Ano" = Table.AddColumn(#"Nome do Mês Abreviado", "Mês/Ano", each Text.Combine({[Mês Abrev], "/", Text.From([Ano], Idioma)}), type text),
+				    #"Mês/Ano Número" = Table.AddColumn(#"Mês/Ano", "Mês/Ano Num", each [Ano]*100+[Mês Num], Int64.Type),
+				    // Ano Fiscal no padrão "FY YYYY". Faça as adaptações necessárias de acordo com o padrão do cliente.
+				    #"Ano Fiscal" = Table.AddColumn(#"Mês/Ano Número", "Fiscal Year", each "FY " & Text.From(Date.Year(Date.AddMonths([Data], 12 - MesInicio + 1))), type text),
+				    // Trimestre Fiscal no padrão "QT". Faça as adaptações necessárias de acordo com o padrão do cliente.
+				    #"Trimestre Fiscal" = Table.AddColumn(#"Ano Fiscal", "Fiscal Quarter", each "Q" & Text.From(Date.QuarterOfYear(Date.AddMonths([Data], 12 - MesInicio + 1))), type text),
+				    #"Mês Fiscal" = Table.AddColumn(#"Trimestre Fiscal", "Fiscal Month Order", each Date.Month(Date.AddMonths([Data], 12 - MesInicio + 1)), Int64.Type),
+				    #"Mês/Ano Fiscal Número" = Table.AddColumn(#"Mês Fiscal", "Fiscal Month/Year Order", each Number.From(Text.End([Fiscal Year],4))*100+[Fiscal Month Order], Int64.Type),
+				    // Faça as adaptações necessárias de acordo com o padrão do cliente.
+				    #"Ano Safra" = Table.AddColumn(#"Mês/Ano Fiscal Número", "Ano Safra", each Text.End(Text.From(Date.Year(Date.AddMonths([Data], 12 - MesInicio + 1))-1),2) & "/" & Text.End(Text.From(Date.Year(Date.AddMonths([Data], 12 - MesInicio + 1))),2), type text),
+				    #"Trimestre Safra" = Table.AddColumn(#"Ano Safra", "Trimestre Safra", each Date.QuarterOfYear(Date.AddMonths([Data], 12 - MesInicio + 1)), Int64.Type),
+				    #"Mês Safra" = Table.AddColumn(#"Trimestre Safra", "Mês Safra", each Date.Month(Date.AddMonths([Data], 12 - MesInicio + 1)), Int64.Type),
+				    #"Mês/Ano Safra Número" = Table.AddColumn(#"Mês Safra", "Mês/Ano Safra Num", each Number.From("20" & Text.End([Ano Safra],2))*100+[Mês Safra], Int64.Type)
+				in
+				    #"Mês/Ano Safra Número"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

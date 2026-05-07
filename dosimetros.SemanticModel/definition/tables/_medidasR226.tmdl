@@ -1,0 +1,376 @@
+table _medidasR226
+	lineageTag: 7e10bf04-a503-4356-a4c0-a317a5d975e7
+
+	measure 'Ra226 ≥ 10 ≤ 15 Bq/g' = ```
+			
+			VAR Contagem = 
+			    CALCULATE(
+			        COUNTROWS('Tabela 1 (Macaé)'),
+			        FILTER(
+			           'Tabela 1 (Macaé)', 
+			            'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] >= 10 &&
+			            'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] <= 15
+			    )
+			)
+			RETURN
+			 IF(Contagem=0,"Sem registro",FORMAT(Contagem,"#,##0"))
+			```
+		lineageTag: 9d6799a2-98f4-4680-b507-69f387869e59
+
+	measure 'Ra226 ≥ 1 ≤ 3 Bq/g' =
+			
+			CALCULATE(
+			    COUNTROWS('Tabela 1 (Macaé)'),
+			    'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] >= 1,
+			    'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] <= 3
+			)
+		formatString: 0
+		lineageTag: 4a4e8775-c726-46c0-a420-5424f9aaf333
+
+	measure 'Ra226 ≥ 3 ≤ 5 Bq/g' = ```
+			
+			VAR Contagem = 
+			    CALCULATE(
+			        COUNTROWS('Tabela 1 (Macaé)'),
+			        FILTER(
+			            'Tabela 1 (Macaé)',
+			            'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] >= 3 &&
+			            'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] <= 5
+			        )
+			    )
+			RETURN
+			    IF(Contagem = 0, "Sem registro", FORMAT(Contagem, "#,##0"))
+			```
+		lineageTag: 2aafc1e1-7092-46ef-a0e9-a5e44f102907
+
+	measure 'Ra226 ≥ 5 ≤ 10 Bq/g' =
+			
+			VAR Contagem =
+			    CALCULATE(
+			        COUNTROWS('Tabela 1 (Macaé)'),
+			        FILTER(
+			            'Tabela 1 (Macaé)',
+			            'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] >= 5 &&
+			            'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] <= 10
+			    )
+			)
+			RETURN
+			    IF(Contagem=0, "Sem registro", FORMAT(Contagem, "#,##0"))
+		lineageTag: a9b0a679-9977-4dfd-9ac6-93bb08097f23
+
+	measure 'Ra226 Média' =
+			
+			AVERAGE(
+			    'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)]
+			)
+		lineageTag: 8952f6ea-56b2-4bf5-8a3c-d37ec29c46b1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ra226 Máxima' =
+			
+			MAX(
+			    'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)]
+			)
+		lineageTag: 5109a060-39db-4af6-85d8-bd750d003e72
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dose ≤ 5 com Ra226 ≤ 8' =
+			
+			CALCULATE(
+			    COUNTROWS('Tabela 1 (Macaé)'),
+			    'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] <= 5,
+			    'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] <= 8
+			)
+		formatString: 0
+		lineageTag: ae1cb9b0-4519-40fa-8121-ecbc15e5abc7
+
+	measure 'Dose > 5 com Ra226 ≤ 8' =
+			
+			CALCULATE(
+			    COUNTROWS('Tabela 1 (Macaé)'),
+			    'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] > 5,
+			    'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] <= 8
+			)
+		formatString: 0
+		lineageTag: 571c10ce-dc94-4e90-a434-ea72d86c1a3a
+
+	measure '% Dose ≤ 5 com Ra226 ≤ 8' =
+			
+			DIVIDE(
+			    [Dose ≤ 5 com Ra226 ≤ 8],
+			    [Ra226 ≤ 1 Bq/g], 0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ae152b52-89a8-46a2-8095-b480d2b677fc
+
+	measure '% Dose > 5 com Ra226 ≤ 8' =
+			
+			DIVIDE(
+			    [Dose > 5 com Ra226 ≤ 8],
+			    [Ra226 ≤ 1 Bq/g], 0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: af6e862f-52c5-4064-8f67-c9e4aa67dbfe
+
+	measure 'Ra226 > 15 Bq/g' =
+			
+			CALCULATE(
+			    COUNTROWS('Tabela 1 (Macaé)'),
+			    'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] > 15
+			)
+		formatString: 0
+		lineageTag: 95cca8a3-fc93-49a0-90cb-a31d0e98990e
+
+	measure Dose_MoM_R226 =
+			
+			CALCULATE(
+			    [Frequencia_Valida_por_Dose],
+			    DATEADD(dCalendario[Data], -1, MONTH) -- Move o contexto de data em -1 Mês
+			)
+		formatString: 0
+		lineageTag: c8f848c4-4d7e-4414-aa3a-820d51ea026c
+
+	measure Dose_YoY_R226 =
+			
+			CALCULATE(
+			    [Soma_Dose],
+			    SAMEPERIODLASTYEAR(dCalendario[Data])
+			)
+		lineageTag: a764fe62-8879-496f-b85d-7977aef87b3d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Eixo Y (máximo) dinâmico_R226' = ```
+			
+			VAR vTabela = ALLSELECTED(dCalendario[Mês Abrev],dCalendario[Mês Abrev])
+			
+			VAR vValor_maximo = 
+			MAXX(vTabela, [Frequencia_Valida_por_Dose])
+			
+			VAR vDeslocamento = 1.3
+			
+			return
+			    vValor_maximo * vDeslocamento
+			```
+		lineageTag: e2684b54-7c4c-46cb-b3e3-41717f61ed06
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Eixo Y (máximo) dinâmico_linha_R226' = ```
+			
+			VAR vTabela = ALLSELECTED(dCalendario[Mês Abrev],dCalendario[Mês Abrev])
+			
+			VAR vValor_maximo = 
+			MAXX(vTabela, [Frequencia_Valida_por_Dose])
+			
+			VAR vDeslocamento = 2.0
+			
+			return
+			    vValor_maximo * vDeslocamento
+			```
+		lineageTag: 9ebec1c4-2ad6-4612-b6bf-903d13b8924f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Eixo Y (máximo) dinâmico_R226_Borra' = ```
+			
+			VAR vTabela = ALLSELECTED(dCalendario[Mês Abrev],dCalendario[Mês Abrev])
+			
+			VAR vValor_maximo = 
+			MAXX(vTabela, [Total Taxa Dose])
+			
+			VAR vDeslocamento = 4.5
+			
+			return
+			    vValor_maximo * vDeslocamento
+			```
+		lineageTag: 19f6357e-82f3-4e79-8dc2-a9b33cdb4e3e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ra226 ≤ 1 Bq/g' = ```
+			
+			VAR Contagem = 
+			        CALCULATE(
+			            COUNTROWS('Tabela 1 (Macaé)'),
+			            FILTER(
+			            'Tabela 1 (Macaé)',    
+			            'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] <= 1
+			        )
+			    )
+			RETURN
+			    IF(Contagem = 0, "Sem registro", FORMAT(Contagem, "#,##0"))
+			```
+		lineageTag: 7fc8f44d-9de2-49bb-b6d6-9808501ab1ac
+
+	measure Contagem_Faixa =
+			
+			CALCULATE(
+			    COUNTROWS('Tabela 1 (Macaé)'),
+			    FILTER(
+			        'Tabela 1 (Macaé)',
+			        NOT(ISBLANK('Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)])) &&
+			        ISNUMBER('Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)])
+			    ),
+			    ALLEXCEPT('Tabela 1 (Macaé)', 'Tabela 1 (Macaé)'[Faixa Ra226])
+			)
+		formatString: 0
+		lineageTag: 63bca4c9-f7a9-4c1f-9df1-a0fe05c03647
+
+	measure Percentual_Faixa =
+			
+			DIVIDE(
+			    [Contagem_Faixa],
+			    CALCULATE(
+			        [Frequencia_Valida_por_Dose],
+			        ALL('Tabela 1 (Macaé)'[Faixa Ra226])
+			    )
+			)
+		formatString: 0%;-0%;0%
+		lineageTag: 5c819d47-8979-49e9-8055-e32b8a08096b
+
+	measure Frequencia_Valida_por_Dose =
+			
+			CALCULATE(
+			    COUNTROWS('Tabela 1 (Macaé)'),
+			    'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] <> BLANK(),
+			    ISNUMBER('Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)])
+			)
+		formatString: 0
+		lineageTag: de6aae1a-e42d-4d79-a02b-820c327c221b
+
+	measure Tooltip_Ra226 = ```
+			
+			VAR TabelaResumo =
+			    ADDCOLUMNS(
+			        SUMMARIZE('Tabela 1 (Macaé)', 'Tabela 1 (Macaé)'[Faixa Ra226]),
+			        "Qtd", [Contagem_Faixa],
+			        "Pct", FORMAT([Percentual_Faixa], "0,0%")
+			    )
+			VAR TextoFaixas =
+			    CONCATENATEX(
+			        TabelaResumo,
+			        'Tabela 1 (Macaé)'[Faixa Ra226] & ": " & [Qtd] & " registros (" & [Pct] & ")",
+			        UNICHAR(10) & UNICHAR(10)
+			    )
+			VAR Abaixo3 =
+			    CALCULATE(
+			        [Percentual_Faixa],
+			        FILTER('Tabela 1 (Macaé)', 'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] <= 3)
+			    )
+			RETURN
+			"Distribuição por Faixas -" & UNICHAR(10) &
+			"Concentração (Ra-226):" & UNICHAR(10) & UNICHAR(10) &
+			TextoFaixas & UNICHAR(10) & UNICHAR(10) &
+			"Insight: A maior parte dos registros (" & FORMAT(Abaixo3, "0,0%") &
+			") está abaixo de 3 Bq/g, indicando baixa concentração predominante."
+			
+			```
+		lineageTag: 464d126b-9bbb-43b7-bfd3-337dfc90174f
+
+	measure 'Ra226 ≤ 1 Bq/g teste' = ```
+			
+			VAR Contagem =
+			    CALCULATE(
+			        COUNTROWS('Tabela 1 (Macaé)'),
+			        FILTER(
+			            'Tabela 1 (Macaé)',
+			            (ISNUMBER('Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)]) && 'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] <= 1)
+			            || (NOT ISBLANK('Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)]) && NOT ISNUMBER('Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)]))
+			        )
+			    )
+			RETURN
+			    IF(Contagem = 0, "Sem registro", FORMAT(Contagem, "#,##0"))
+			
+			```
+		lineageTag: b6e5bcbf-184a-44fc-a195-fc2cfc807a88
+
+	measure Total_ra226 =
+			
+			CALCULATE(
+			    COUNTROWS('Tabela 1 (Macaé)'),
+			    FILTER(
+			        'Tabela 1 (Macaé)',
+			        NOT(ISBLANK('Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)])) &&
+			        ISNUMBER('Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)])
+			    )
+			)
+		formatString: 0
+		lineageTag: 762a2eac-a8e4-4a01-b25d-0d2d10d0cbde
+
+	measure Frequencia_ra226 =
+			
+			IF(
+			    HASONEVALUE( 'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] ),
+			    VAR sel = VALUES( 'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)])
+			    RETURN
+			        CALCULATE( COUNTROWS( 'Tabela 1 (Macaé)'), 'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] = sel ),
+			    -- Caso haja mais de 1 valor no contexto (ex.: Totais), retorna total geral:
+			    COUNTROWS('Tabela 1 (Macaé)')
+			)
+		formatString: 0
+		lineageTag: ed699275-940e-4caa-a01c-3354444c7223
+
+	measure 'Média Ra-226' = AVERAGE('Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)])
+		lineageTag: 94180ab6-73b5-4589-86dc-760f7442fab8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Desvio Ra-226' = STDEV.P('Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)])
+		formatString: 0
+		lineageTag: 8ad53f65-90ad-4198-926d-1571f5e2de44
+
+	measure 'Ra226 < 8 Bq/g' =
+			
+			CALCULATE(
+			    COUNTROWS('Tabela 1 (Macaé)'),
+			    'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] < 8
+			)
+		formatString: 0
+		lineageTag: b20ecb23-0bd1-47cd-ac97-49c8282dbcea
+
+	measure 'Ra226 > 8 Bq/g' = ```
+			
+			VAR Contagem = 
+			CALCULATE(
+			    COUNTROWS('Tabela 1 (Macaé)'),
+			    FILTER(
+			    'Tabela 1 (Macaé)',
+			    'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] >= 8
+			    )
+			)
+			RETURN
+			    IF(Contagem=0, "Sem registro", FORMAT(Contagem,"#,##0"))
+			```
+		lineageTag: 308db9b7-f476-48f5-8c5e-3804432722c2
+
+	measure '% ≈ Ra226 Abaixo Limite' =
+			
+			DIVIDE(
+			    [Ra226 < 8 Bq/g],
+			    COUNTROWS('Tabela 1 (Macaé)')
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 37bc0dbf-cb6a-4aa1-844a-fad521b7cda1
+
+	measure 'Contagem Única Ra226' = ```
+			
+			    DISTINCTCOUNT('Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)])
+			```
+		formatString: 0
+		lineageTag: fa66eca9-6f10-4725-9131-b9300e2bef42
+
+	partition _medidasR226 = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

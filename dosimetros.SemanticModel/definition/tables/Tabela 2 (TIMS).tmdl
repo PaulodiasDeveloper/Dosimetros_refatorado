@@ -1,0 +1,187 @@
+table 'Tabela 2 (TIMS)'
+	lineageTag: 6de35f04-1c68-47be-82da-5de4015e89d4
+
+	column Lotes
+		dataType: int64
+		formatString: 0
+		lineageTag: c716a877-ad17-4c2a-ab59-47f294082b6c
+		summarizeBy: sum
+		sourceColumn: Lotes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No Volume'
+		dataType: int64
+		formatString: 0
+		lineageTag: 02590255-d8eb-415a-a91a-340291c213ce
+		summarizeBy: sum
+		sourceColumn: No Volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidade Geradora'
+		dataType: string
+		lineageTag: 7c948e35-9f12-42c6-a5ad-904fb8f0b62f
+		summarizeBy: none
+		sourceColumn: Unidade Geradora
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Local de Geração'
+		dataType: string
+		lineageTag: 72a755e3-c22b-4a5b-8425-4f6dac8ceaa3
+		summarizeBy: none
+		sourceColumn: Local de Geração
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano de Geração'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7c1212ef-0ac5-486e-996e-d68eb72c4148
+		summarizeBy: none
+		sourceColumn: Ano de Geração
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FCDR
+		dataType: int64
+		formatString: 0
+		lineageTag: 81b91ecd-f315-4ace-b043-8f9b5beccbf0
+		summarizeBy: sum
+		sourceColumn: FCDR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Resíduo'
+		dataType: string
+		lineageTag: 891766b5-d77e-4e64-8b2d-000cb993d332
+		summarizeBy: none
+		sourceColumn: Tipo de Resíduo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nível de Resíduo no Volume (cm)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 32e0cae8-febf-4099-8470-18d3837143f5
+		summarizeBy: sum
+		sourceColumn: Nível de Resíduo no Volume (cm)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Taxa de Dose Máxima (µSv/h)'
+		dataType: double
+		lineageTag: 34724086-59d6-4067-b758-4a569f380b82
+		summarizeBy: none
+		sourceColumn: Taxa de Dose Máxima (µSv/h)
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Resultado Ra-226'
+		dataType: string
+		lineageTag: 578d69fd-db7f-44b6-9b92-35ae31c28d59
+		summarizeBy: none
+		sourceColumn: Resultado Ra-226
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incerteza
+		dataType: string
+		lineageTag: 42ac9ee1-0494-41c8-ae77-304ea97e1e75
+		summarizeBy: none
+		sourceColumn: Incerteza
+
+		annotation SummarizationSetBy = Automatic
+
+	column CMD
+		dataType: double
+		lineageTag: bf1f1170-36d3-47c0-ab8c-a45443c61593
+		summarizeBy: sum
+		sourceColumn: CMD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Resultado Ra-228'
+		dataType: string
+		lineageTag: ef3f717a-e46d-481a-8f87-333d3692719a
+		summarizeBy: none
+		sourceColumn: Resultado Ra-228
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incerteza_1
+		dataType: string
+		lineageTag: 5ef5b53a-fa73-4945-a3c8-fdf81d6cf2c3
+		summarizeBy: none
+		sourceColumn: Incerteza_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column CMD_2
+		dataType: double
+		lineageTag: 7da38c40-41b6-4588-8c4d-6d21440802d5
+		summarizeBy: sum
+		sourceColumn: CMD_2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Massa Líquida (kg)'
+		dataType: double
+		lineageTag: 626e7286-c1a8-41f8-9423-c8562f01f97a
+		summarizeBy: sum
+		sourceColumn: Massa Líquida (kg)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Certificado de Análise'
+		dataType: string
+		lineageTag: 232cbf88-8acc-438e-acb0-e46fbc40b811
+		summarizeBy: none
+		sourceColumn: Certificado de Análise
+
+		annotation SummarizationSetBy = Automatic
+
+	column Embalagem
+		dataType: string
+		lineageTag: e7211984-8001-4a4f-a44a-f73782429e17
+		summarizeBy: none
+		sourceColumn: Embalagem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data da análise'
+		dataType: string
+		lineageTag: 82e40009-0fa4-4c4e-b1f7-376f2fdb577f
+		summarizeBy: none
+		sourceColumn: Data da análise
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tabela 2 (TIMS)' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\DW84\Downloads\powerBi_dosimentros-main\Resultados de análises radiométricas - GLP.xlsx"), null, false),
+				    TIMS_sheet = Fonte{[Item="TIMS",Kind="Sheet"]}[Data],
+				    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(TIMS_sheet, List.Select(Table.ColumnNames(TIMS_sheet), each try not List.IsEmpty(FilterNullAndWhitespace(Table.Column(TIMS_sheet, _))) otherwise true)),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Outras Colunas Removidas", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Lotes", Int64.Type}, {"No Volume", Int64.Type}, {"Unidade Geradora", type text}, {"Local de Geração", type text}, {"Ano de Geração", type date}, {"FCDR", Int64.Type}, {"Tipo de Resíduo", type text}, {"Nível de Resíduo no Volume (cm)", Int64.Type}, {"Taxa de Dose Máxima (µSv/h)", type number}, {"Resultado Ra-226", type any}, {"Incerteza", type any}, {"CMD", type number}, {"Resultado Ra-228", type any}, {"Incerteza_1", type any}, {"CMD_2", type number}, {"Massa Líquida (kg)", type number}, {"Certificado de Análise", type text}, {"Embalagem", type text}, {"Data da análise", type any}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

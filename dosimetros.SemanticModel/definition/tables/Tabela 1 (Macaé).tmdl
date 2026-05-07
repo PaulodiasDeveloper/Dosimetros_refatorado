@@ -1,0 +1,273 @@
+table 'Tabela 1 (Macaé)'
+	lineageTag: 536876a5-25b8-4807-916f-fbe700721d2a
+
+	column 'Faixa Dose µSv/h' =
+			
+			VAR dose = 'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)]
+			VAR roundedDose = ROUND(dose, 2)  -- Arredonda para 2 casas decimais
+			RETURN
+			IF(
+			    ISBLANK(dose),
+			    BLANK(),
+			    SWITCH(
+			        TRUE(),
+			        roundedDose <= 0.5, "0 - 0.5 µSv/h",
+			        roundedDose <= 1, "0.5 - 1.0 µSv/h",
+			        roundedDose <= 1.5, "1.0 - 1.5 µSv/h",
+			        roundedDose <= 2, "1.5 - 2.0 µSv/h",
+			        roundedDose <= 3, "2.0 - 3.0 µSv/h",
+			        roundedDose <= 5, "3.0 - 5.0 µSv/h",
+			        "> 5.0 µSv/h"
+			    )
+			)
+		lineageTag: c49a04a1-a020-4c64-b32a-002752781001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Faixa Ra226' =
+			
+			VAR r = 'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(r), "N/D",
+			    r <= 1, "≤ 1 Bq/g",
+			    r <= 3, "1 - ≤ 3 Bq/g",
+			    r <= 5, "3 - ≤ 5 Bq/g",
+			    r <= 8, "5 - ≤ 8 Bq/g",
+			    "> 8 Bq/g"
+			)
+		lineageTag: a3a62e23-0640-4448-b63d-f3f095f7373c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lotes
+		dataType: int64
+		formatString: 0
+		lineageTag: 10aa9eb9-a59d-45d5-90a7-2629ce668f25
+		summarizeBy: sum
+		sourceColumn: Lotes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No Volume'
+		dataType: int64
+		formatString: 0
+		lineageTag: e0941b7e-2b77-4f2d-82a5-5eba648f50cb
+		summarizeBy: sum
+		sourceColumn: No Volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidade Geradora'
+		dataType: string
+		lineageTag: 4dc83696-0a91-44ee-8af2-6fa4dc6567e8
+		summarizeBy: none
+		sourceColumn: Unidade Geradora
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Local de Geração'
+		dataType: string
+		lineageTag: b1aba24f-0230-4ccd-adbb-afe6b0595585
+		summarizeBy: none
+		sourceColumn: Local de Geração
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano de Geração'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 967e3a5b-25e2-4476-809f-bfb94e69a02b
+		summarizeBy: none
+		sourceColumn: Ano de Geração
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FCDR
+		dataType: int64
+		formatString: 0
+		lineageTag: d1774c5b-93c7-41d8-8fff-5be1b240d28f
+		summarizeBy: sum
+		sourceColumn: FCDR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Identificador
+		dataType: string
+		lineageTag: 69508eed-bae7-48fc-a766-5541c6e65541
+		summarizeBy: none
+		sourceColumn: Identificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Resíduo'
+		dataType: string
+		lineageTag: 117df2df-090e-42e5-8ea4-294341a3508a
+		summarizeBy: none
+		sourceColumn: Tipo de Resíduo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nível de Resíduo no Volume (cm)'
+		dataType: int64
+		formatString: 0
+		lineageTag: f23ab8b2-f1b9-4932-9b2b-3c56249ffb08
+		summarizeBy: sum
+		sourceColumn: Nível de Resíduo no Volume (cm)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Taxa de Dose Máxima (µSv/h)'
+		dataType: double
+		formatString: 0.00
+		lineageTag: da0f7b0e-dde1-45d9-ba25-a59bd66ca7da
+		summarizeBy: none
+		sourceColumn: Taxa de Dose Máxima (µSv/h)
+
+		annotation SummarizationSetBy = User
+
+	column 'Resultado Ra-226 (Bq/g)'
+		dataType: double
+		formatString: 0.00
+		lineageTag: ceba40a8-477e-4111-bd29-04d3f8a0f83e
+		summarizeBy: sum
+		sourceColumn: Resultado Ra-226 (Bq/g)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incerteza
+		dataType: double
+		lineageTag: 32f8ccaa-3883-44c1-a777-0fc20c0c0967
+		summarizeBy: sum
+		sourceColumn: Incerteza
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CMD
+		dataType: double
+		lineageTag: d9fa8e2a-7f20-4364-878e-eb9a5ed5d548
+		summarizeBy: sum
+		sourceColumn: CMD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Resultado Ra-228 (Bq/g)'
+		dataType: string
+		lineageTag: 9bcd32c7-e12a-4956-bc16-bade8e62d2a2
+		summarizeBy: none
+		sourceColumn: Resultado Ra-228 (Bq/g)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incerteza_1
+		dataType: string
+		lineageTag: 103874c1-58e5-4cfc-809e-7c9f5b984e00
+		summarizeBy: none
+		sourceColumn: Incerteza_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column CMD_2
+		dataType: string
+		lineageTag: 4ee09952-c2ff-4d38-b899-67ea4d4677f3
+		summarizeBy: none
+		sourceColumn: CMD_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Massa Líquida (kg)'
+		dataType: double
+		lineageTag: 5a29789b-e112-488a-ac6e-c70d022a65f0
+		summarizeBy: sum
+		sourceColumn: Massa Líquida (kg)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Certificado de Análise'
+		dataType: string
+		lineageTag: c114a43d-617c-407f-9173-7736e0ebe2fc
+		summarizeBy: none
+		sourceColumn: Certificado de Análise
+
+		annotation SummarizationSetBy = Automatic
+
+	column Embalagem
+		dataType: string
+		lineageTag: 38124187-0352-44cd-835e-e9d88b13390b
+		summarizeBy: none
+		sourceColumn: Embalagem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data da análise'
+		dataType: string
+		lineageTag: 645d4dd9-8d59-4cb4-9456-1ea58506dd97
+		summarizeBy: none
+		sourceColumn: Data da análise
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dispensa futura'
+		dataType: string
+		lineageTag: 345963d4-8719-4f60-96cf-34d5f974df0a
+		summarizeBy: none
+		sourceColumn: Dispensa futura
+
+		annotation SummarizationSetBy = Automatic
+
+	column Legenda
+		dataType: string
+		lineageTag: 74540a83-56bb-4f95-893a-a26bdd385edf
+		summarizeBy: none
+		sourceColumn: Legenda
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Faixa_teste Dose µSv/h' =
+			
+			VAR dose = 'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)]
+			VAR roundedDose = ROUND(dose, 2)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    roundedDose > 4.0 && roundedDose <= 5.0, "> 4.0 – ≤ 5.0 µSv/h",
+			    roundedDose > 2.0 && roundedDose <= 4.0, "> 2.0 – ≤ 4.0 µSv/h",
+			    roundedDose <= 2.0, "≤ 2.0 µSv/h",
+			    roundedDose > 5.0, "> 5.0 µSv/h",
+			    "Sem classificação"
+			)
+		lineageTag: 22ba91ee-5b20-4b54-98fe-a4dd407cb68f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tabela 1 (Macaé)' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\DW84\Downloads\powerBi_dosimentros-main\Resultados de análises radiométricas - GLP.xlsx"), null, false),
+				    Macaé_sheet = Fonte{[Item="Macaé",Kind="Sheet"]}[Data],
+				    #"Linhas Inferiores Removidas" = Table.RemoveLastN(Macaé_sheet, 1),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Inferiores Removidas", {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", "Column20", "Column21", "Column22"}),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Outras Colunas Removidas", [PromoteAllScalars=true]),
+				    #"Preenchido Abaixo" = Table.FillDown(#"Cabeçalhos Promovidos",{"Column1"}),
+				    #"Cabeçalhos Promovidos1" = Table.PromoteHeaders(#"Preenchido Abaixo", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos1",{{"Lotes", Int64.Type}, {"No Volume", Int64.Type}, {"Unidade Geradora", type text}, {"Local de Geração", type text}, {"Ano de Geração", type date}, {"FCDR", Int64.Type}, {"Identificador", type text}, {"Tipo de Resíduo", type text}, {"Nível de Resíduo no Volume (cm)", Int64.Type}, {"Taxa de Dose Máxima (µSv/h)", type number}, {"Resultado Ra-226 (Bq/g)", type number}, {"Incerteza", type number}, {"CMD", type number}, {"Resultado Ra-228 (Bq/g)", type any}, {"Incerteza_1", type any}, {"CMD_2", type any}, {"Massa Líquida (kg)", type number}, {"Certificado de Análise", type text}, {"Embalagem", type text}, {"Data da análise", type any}, {"Dispensa futura", type any}, {"Legenda", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

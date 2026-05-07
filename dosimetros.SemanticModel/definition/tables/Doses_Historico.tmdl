@@ -1,0 +1,345 @@
+table Doses_Historico
+	excludeFromModelRefresh
+	lineageTag: 6cfd8ea7-3dac-410d-bb30-73f9dad0e104
+
+	column CodigoSetor
+		dataType: string
+		lineageTag: de90c5eb-2358-4b2f-a61d-83ba69b7c587
+		summarizeBy: none
+		sourceColumn: CodigoSetor
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeSetor
+		dataType: string
+		lineageTag: ba046c24-c8bc-4735-8c44-231eead0c8a5
+		summarizeBy: none
+		sourceColumn: NomeSetor
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodoInicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 054eefb0-6ecb-456b-8932-2e10a2ea3d0a
+		summarizeBy: none
+		sourceColumn: PeriodoInicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PeriodoFim
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ba396586-02f7-4ada-b9c9-d1c8e8eb2e08
+		summarizeBy: none
+		sourceColumn: PeriodoFim
+
+		variation Variation
+			isDefault
+			relationship: cd826d65-5112-4f05-a2bd-ccc2362e7860
+			defaultHierarchy: LocalDateTable_4e3002a6-5004-4ba4-9da6-eed0ef7d3fad.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: string
+		lineageTag: 43440516-986e-457e-b066-d9dffaa4d5ed
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: string
+		lineageTag: 75ed48eb-9c08-473a-ba01-4246be94c74f
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodigoUsuario
+		dataType: string
+		lineageTag: 689e88fc-cf06-451f-bd22-8f9f2e54cc02
+		summarizeBy: none
+		sourceColumn: CodigoUsuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoMonitor
+		dataType: string
+		lineageTag: a9ffe9e0-3b55-4799-a33a-adb733152b78
+		summarizeBy: none
+		sourceColumn: TipoMonitor
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeTipoMonitor
+		dataType: string
+		lineageTag: de00c905-522f-4e89-8edd-ad1bb9b05b8a
+		summarizeBy: none
+		sourceColumn: NomeTipoMonitor
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeCompleto
+		dataType: string
+		lineageTag: b648aaa3-6b8f-41e1-a60f-007bed93d012
+		summarizeBy: none
+		sourceColumn: NomeCompleto
+
+		annotation SummarizationSetBy = Automatic
+
+	column CPF
+		dataType: string
+		lineageTag: bedb1291-35df-4a50-9020-6153ade06fb0
+		summarizeBy: none
+		sourceColumn: CPF
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataNascimento
+		dataType: string
+		lineageTag: c04fb725-68d9-4b64-9b79-74335110b68c
+		summarizeBy: none
+		sourceColumn: DataNascimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Identificador
+		dataType: string
+		lineageTag: a3ced40f-2d72-4a2a-a018-98f04ef4d18c
+		summarizeBy: none
+		sourceColumn: Identificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeCracha
+		dataType: string
+		lineageTag: 91eb9637-0a7b-44c2-9f73-4da2ceb31b06
+		summarizeBy: none
+		sourceColumn: NomeCracha
+
+		annotation SummarizationSetBy = Automatic
+
+	column DoseMesOriginal
+		dataType: string
+		lineageTag: f2a22081-7e75-4e7f-b40f-05d161c09823
+		summarizeBy: none
+		sourceColumn: DoseMesOriginal
+
+		annotation SummarizationSetBy = Automatic
+
+	column DoseMes
+		dataType: double
+		lineageTag: 97e27f40-d89e-4b39-b8ca-7f5a013a4b47
+		summarizeBy: sum
+		sourceColumn: DoseMes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Grandeza
+		dataType: string
+		lineageTag: bbb8c6af-322a-4d0c-89a4-d51afb01fb89
+		summarizeBy: none
+		sourceColumn: Grandeza
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Doses_Historico = m
+		mode: import
+		source =
+				let
+				    Login = "V043",
+				    Chave = "f01a71ad21804d24bc793d5bc6af5e2a",
+				    CodigosSetor = {"A02Y", "AS40", "V043", "V044", "V045", "V046", "V047"},
+				    DataInicial = #date(2019, 1, 1),
+				    DataFinal = #date(2023, 12, 1),
+				    BaseUrl = "https://areacliente.prorad.com.br",
+				
+				    Credencial = Login & ":" & Chave,
+				    Token = Binary.ToText(Text.ToBinary(Credencial), BinaryEncoding.Base64),
+				
+				    Headers = [
+				        Authorization = "Basic " & Token,
+				        Accept = "application/json"
+				    ],
+				
+				    TabelaVazia = #table(
+				        type table [
+				            CodigoSetor = text,
+				            NomeSetor = text,
+				            PeriodoInicio = nullable date,
+				            PeriodoFim = nullable date,
+				            Ano = Int64.Type,
+				            Mes = Int64.Type,
+				            CodigoUsuario = text,
+				            TipoMonitor = Int64.Type,
+				            NomeTipoMonitor = text,
+				            NomeCompleto = text,
+				            CPF = text,
+				            DataNascimento = nullable date,
+				            Identificador = text,
+				            NomeCracha = text,
+				            DoseMesOriginal = text,
+				            DoseMes = nullable number,
+				            Grandeza = text
+				        ],
+				        {}
+				    ),
+				
+				    FxBuscarDoseMes = (Setor as text, Ano as number, Mes as number) as table =>
+				        let
+				            RelativePath = "ACP/api/v1/DosesMes/" & Setor & "/" & Text.From(Ano) & "/" & Text.From(Mes),
+				            Fonte = try Web.Contents(
+				                BaseUrl,
+				                [
+				                    RelativePath = RelativePath,
+				                    Headers = Headers,
+				                    Timeout = #duration(0, 0, 30, 0),
+				                    ManualStatusHandling = {400, 401, 403, 404, 429, 500, 502, 503}
+				                ]
+				            ) otherwise null,
+				            StatusCode = try Value.Metadata(Fonte)[Response.Status] otherwise 200,
+				            JsonRetorno =
+				                if Fonte <> null and StatusCode = 200 then
+				                    try Json.Document(Fonte) otherwise null
+				                else
+				                    null,
+				            ListaDoses =
+				                if JsonRetorno <> null
+				                    and Value.Is(JsonRetorno, type record)
+				                    and Record.HasFields(JsonRetorno, "Doses")
+				                    and JsonRetorno[Doses] <> null
+				                    and Value.Is(JsonRetorno[Doses], type list)
+				                then JsonRetorno[Doses]
+				                else {},
+				            Resultado =
+				                if List.Count(ListaDoses) = 0 then
+				                    TabelaVazia
+				                else
+				                    let
+				                        CodigoSetorResp = try Text.From(JsonRetorno[CodigoSetor]) otherwise Setor,
+				                        NomeSetorResp = try Text.From(JsonRetorno[NomeSetor]) otherwise null,
+				                        PeriodoInicioResp = try Date.From(JsonRetorno[PeriodoInicio]) otherwise null,
+				                        PeriodoFimResp = try Date.From(JsonRetorno[PeriodoFim]) otherwise null,
+				                        Tbl = Table.FromRecords(ListaDoses),
+				                        TblSemConflito = Table.RemoveColumns(
+				                            Tbl,
+				                            List.Intersect({
+				                                Table.ColumnNames(Tbl),
+				                                {"CodigoSetor", "NomeSetor", "PeriodoInicio", "PeriodoFim", "Ano", "Mes"}
+				                            }),
+				                            MissingField.Ignore
+				                        ),
+				                        ComCodigoSetor = Table.AddColumn(TblSemConflito, "CodigoSetor", each CodigoSetorResp, type text),
+				                        ComNomeSetor = Table.AddColumn(ComCodigoSetor, "NomeSetor", each NomeSetorResp, type text),
+				                        ComPeriodoInicio = Table.AddColumn(ComNomeSetor, "PeriodoInicio", each PeriodoInicioResp, type date),
+				                        ComPeriodoFim = Table.AddColumn(ComPeriodoInicio, "PeriodoFim", each PeriodoFimResp, type date),
+				                        ComAno = Table.AddColumn(ComPeriodoFim, "Ano", each Ano, Int64.Type),
+				                        ComMes = Table.AddColumn(ComAno, "Mes", each Mes, Int64.Type),
+				                        Tipado = Table.TransformColumnTypes(
+				                            ComMes,
+				                            {
+				                                {"CodigoUsuario", type text},
+				                                {"TipoMonitor", Int64.Type},
+				                                {"NomeTipoMonitor", type text},
+				                                {"NomeCompleto", type text},
+				                                {"CPF", type text},
+				                                {"DataNascimento", type date},
+				                                {"Identificador", type text},
+				                                {"NomeCracha", type text},
+				                                {"DoseMes", type text},
+				                                {"Grandeza", type text},
+				                                {"CodigoSetor", type text},
+				                                {"NomeSetor", type text},
+				                                {"PeriodoInicio", type date},
+				                                {"PeriodoFim", type date},
+				                                {"Ano", Int64.Type},
+				                                {"Mes", Int64.Type}
+				                            },
+				                            "en-US"
+				                        ),
+				                        ComDoseOriginal = Table.RenameColumns(Tipado, {{"DoseMes", "DoseMesOriginal"}}),
+				                        ComDoseNumerica = Table.AddColumn(
+				                            ComDoseOriginal,
+				                            "DoseMes",
+				                            each
+				                                let valor = if [DoseMesOriginal] = null then null else Text.Upper(Text.Trim([DoseMesOriginal]))
+				                                in
+				                                    if valor = null or valor = "" then null
+				                                    else if List.Contains({"BG", "DD", "NE", "NR", "ND", "ANR"}, valor) then 0
+				                                    else try Number.FromText(valor, "en-US")
+				                                         otherwise try Number.FromText(valor, "pt-BR")
+				                                         otherwise null,
+				                            type number
+				                        ),
+				                        Reordenado = Table.SelectColumns(
+				                            ComDoseNumerica,
+				                            {
+				                                "CodigoSetor", "NomeSetor", "PeriodoInicio", "PeriodoFim", "Ano", "Mes",
+				                                "CodigoUsuario", "TipoMonitor", "NomeTipoMonitor", "NomeCompleto", "CPF",
+				                                "DataNascimento", "Identificador", "NomeCracha", "DoseMesOriginal", "DoseMes", "Grandeza"
+				                            },
+				                            MissingField.UseNull
+				                        )
+				                    in
+				                        Reordenado
+				        in
+				            Resultado,
+				
+				    ListaMeses = List.Generate(
+				        () => DataInicial,
+				        each _ <= DataFinal,
+				        each Date.AddMonths(_, 1)
+				    ),
+				
+				    TabelaMeses = Table.FromList(ListaMeses, Splitter.SplitByNothing(), {"DataRef"}),
+				    TabelaMesesTipada = Table.TransformColumnTypes(TabelaMeses, {{"DataRef", type date}}),
+				    TabelaMesAno = Table.AddColumn(TabelaMesesTipada, "Ano", each Date.Year([DataRef]), Int64.Type),
+				    TabelaMesAno2 = Table.AddColumn(TabelaMesAno, "Mes", each Date.Month([DataRef]), Int64.Type),
+				
+				    TabelaSetores = Table.FromList(CodigosSetor, Splitter.SplitByNothing(), {"CodigoSetor"}),
+				    Periodos = Table.Buffer(
+				        Table.ExpandTableColumn(
+				            Table.AddColumn(TabelaSetores, "Periodos", each Table.SelectColumns(TabelaMesAno2, {"Ano", "Mes"})),
+				            "Periodos",
+				            {"Ano", "Mes"},
+				            {"Ano", "Mes"}
+				        )
+				    ),
+				
+				    ComDados = Table.AddColumn(Periodos, "Dados", each FxBuscarDoseMes([CodigoSetor], [Ano], [Mes]), type table),
+				    SomenteComDados = Table.SelectRows(ComDados, each Table.RowCount([Dados]) > 0),
+				
+				    Expandido = Table.ExpandTableColumn(
+				        SomenteComDados,
+				        "Dados",
+				        {
+				            "CodigoSetor", "NomeSetor", "PeriodoInicio", "PeriodoFim", "Ano", "Mes",
+				            "CodigoUsuario", "TipoMonitor", "NomeTipoMonitor", "NomeCompleto", "CPF",
+				            "DataNascimento", "Identificador", "NomeCracha", "DoseMesOriginal", "DoseMes", "Grandeza"
+				        },
+				        {
+				            "CodigoSetorRet", "NomeSetor", "PeriodoInicio", "PeriodoFim", "AnoRet", "MesRet",
+				            "CodigoUsuario", "TipoMonitor", "NomeTipoMonitor", "NomeCompleto", "CPF",
+				            "DataNascimento", "Identificador", "NomeCracha", "DoseMesOriginal", "DoseMes", "Grandeza"
+				        }
+				    ),
+				
+				    Limpo = Table.RemoveColumns(Expandido, {"CodigoSetor", "Ano", "Mes"}),
+				    Renomeado = Table.RenameColumns(Limpo, {{"CodigoSetorRet", "CodigoSetor"}, {"AnoRet", "Ano"}, {"MesRet", "Mes"}}),
+				    ResultadoFinal = if Table.IsEmpty(Renomeado) then Renomeado else Table.Distinct(Renomeado, {"CodigoSetor", "Ano", "Mes", "CodigoUsuario", "TipoMonitor"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(ResultadoFinal,{{"DoseMes", type number}, {"PeriodoInicio", type date}, {"PeriodoFim", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

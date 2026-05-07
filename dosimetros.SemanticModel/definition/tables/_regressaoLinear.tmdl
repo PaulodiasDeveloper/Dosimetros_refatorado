@@ -1,0 +1,90 @@
+table _regressaoLinear
+	lineageTag: d74e7aae-d160-4c76-ab3b-abd33f0b1f4b
+
+	measure Reg_Slope = ```
+			
+			VAR AvgX =
+			    AVERAGE ( 'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] )
+			VAR AvgY =
+			    AVERAGE ( 'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] )
+			VAR Numerador =
+			    SUMX (
+			        'Tabela 1 (Macaé)',
+			        ( 'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] - AvgX )
+			            * ( 'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] - AvgY )
+			    )
+			VAR Denominador =
+			    SUMX (
+			        'Tabela 1 (Macaé)',
+			        ( 'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] - AvgX ) ^ 2
+			    )
+			RETURN
+			    DIVIDE ( Numerador, Denominador )
+			
+			```
+		lineageTag: e31edca5-7cfe-4636-9a71-387b80dbf6e0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Reg_Intercept = ```
+			
+			VAR Slope = [Reg_Slope]
+			VAR AvgX =
+			    AVERAGE ( 'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] )
+			VAR AvgY =
+			    AVERAGE ( 'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] )
+			RETURN
+			    AvgY - Slope * AvgX
+			
+			```
+		lineageTag: 7165b925-f541-4f40-b4ec-0edb352f4db2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Reg_Prediction =
+			
+			VAR Slope = [Reg_Slope]
+			VAR Intercept = [Reg_Intercept]
+			VAR X = SELECTEDVALUE ( 'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] )
+			RETURN
+			    Intercept + Slope * X
+		lineageTag: 7cdcb352-4cd1-413d-ba8b-5b119c5a7146
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Reg_Linear_Formula = ```
+			
+			VAR Slope = [Reg_Slope]
+			VAR Intercept = [Reg_Intercept]
+			RETURN
+			    "ŷ = " &
+			    FORMAT ( Intercept, "0.00" ) &
+			    " + " &
+			    FORMAT ( Slope, "0.00" ) &
+			    " × X"
+			
+			```
+		lineageTag: 131e4b32-0209-4a60-9f55-cbe3bb7b8e5f
+
+	column 'Coluna 1'
+		dataType: string
+		isHidden
+		lineageTag: fbf928a4-b6b6-4439-9139-ef0a94832a46
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _regressaoLinear = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

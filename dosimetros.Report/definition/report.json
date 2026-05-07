@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "1.8.95",
+        "report": "2.0.95",
+        "page": "1.3.95"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "BoxWhiskerChart1455240051538",
+    "KGdev3DBI69f2181a7e5a44a9a709014959414bf0",
+    "boxandwhiskerwithpoints6C29D629F202A5FF5B6B023486584FCA",
+    "DjeeniGrowthRateChart_10200020A6CA2A4124B79C0FF6A4D9EE59",
+    "boxPloty6C987A9E682A4A859272BFEC966AF372",
+    "BoxandWhiskerByMAQ1823AD39DT234AB532063E128AX",
+    "performanceBubbleChartFBAAA829CB604E5CAB4F21729F233294",
+    "histogramXY6E3D5691159E41859A007A262D4B0E9E",
+    "InforiverCharts582F6C55AB6442EF8FA129089285CB47"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "dash35420183891479196.png",
+          "path": "dash35420183891479196.png",
+          "type": "Image"
+        },
+        {
+          "name": "Tooltip24070860179102116.png",
+          "path": "Tooltip24070860179102116.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_dose12079082825344079.png",
+          "path": "bg_dose12079082825344079.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_dose3481103144352611.png",
+          "path": "bg_dose3481103144352611.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_dose9817615252200905.png",
+          "path": "bg_dose9817615252200905.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

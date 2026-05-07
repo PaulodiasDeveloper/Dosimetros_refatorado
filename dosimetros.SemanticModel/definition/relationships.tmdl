@@ -1,0 +1,50 @@
+relationship 67204932-bfa5-4699-a70f-9556eeb45dd4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dataset.PeriodoInicio
+	toColumn: LocalDateTable_73b4084a-5e29-44a9-a787-e4eb31884a03.Date
+
+relationship 1bad4477-2895-48d3-8f44-9e23ada3879d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dataset.PeriodoFim
+	toColumn: LocalDateTable_3916c78b-5e57-465d-b158-e74531983e5c.Date
+
+relationship ceba02eb-3b85-45c2-8bb4-8f6bdb8ca00c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.Data
+	toColumn: LocalDateTable_054bb59e-aa96-4691-8074-56904bf2ed18.Date
+
+relationship 76ed9aaf-9cc7-6c2d-9162-b8c1f84fa29d
+	fromColumn: 'Tabela 2 (TIMS)'.'Ano de Geração'
+	toColumn: dCalendario.Data
+
+relationship b227af15-cadc-7c00-6f63-e255ee230d8d
+	fromColumn: 'Tabela 1 (Macaé)'.'Ano de Geração'
+	toColumn: dCalendario.Data
+
+relationship cd826d65-5112-4f05-a2bd-ccc2362e7860
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Doses_Historico.PeriodoFim
+	toColumn: LocalDateTable_4e3002a6-5004-4ba4-9da6-eed0ef7d3fad.Date
+
+relationship 2a6ec9cf-15d8-4e14-8a32-c927037bfef7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Doses_Recente.PeriodoFim
+	toColumn: LocalDateTable_f702d02c-dc65-43af-aab9-5a51543ef1d4.Date
+
+relationship 2825be0f-65c6-47f6-822e-3ee5be2d4d12
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dose_Final.PeriodoFim
+	toColumn: LocalDateTable_533487cd-bb1e-4def-b91f-35f4bb3889c8.Date
+
+relationship 78f646cb-18b8-399c-cb9d-3fc15910ddcf
+	fromColumn: Doses_Recente.PeriodoInicio
+	toColumn: dCalendario.Data
+
+relationship 7842b714-1dd5-b88a-6c80-776b6925d924
+	fromColumn: Doses_Historico.PeriodoInicio
+	toColumn: dCalendario.Data
+
+relationship 97237055-776b-b947-c804-8b36096af643
+	fromColumn: Dose_Final.PeriodoInicio
+	toColumn: dCalendario.Data
+

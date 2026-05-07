@@ -1,0 +1,164 @@
+table dataset
+	lineageTag: a9de096c-63b7-4131-a545-d0fb304ccfbc
+
+	column CodigoSetor
+		dataType: string
+		lineageTag: 8abdd576-ace6-4731-a231-ea56eff33acf
+		summarizeBy: none
+		sourceColumn: CodigoSetor
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeSetor
+		dataType: string
+		lineageTag: 96891fc9-1b49-47fc-8f35-d270bb5ff139
+		summarizeBy: none
+		sourceColumn: NomeSetor
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodoInicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e8c34196-5746-47b3-aa33-42b222c7b683
+		summarizeBy: none
+		sourceColumn: PeriodoInicio
+
+		variation Variation
+			isDefault
+			relationship: 67204932-bfa5-4699-a70f-9556eeb45dd4
+			defaultHierarchy: LocalDateTable_73b4084a-5e29-44a9-a787-e4eb31884a03.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PeriodoFim
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9e90f590-8ab7-4d7b-88e2-750040617039
+		summarizeBy: none
+		sourceColumn: PeriodoFim
+
+		variation Variation
+			isDefault
+			relationship: 1bad4477-2895-48d3-8f44-9e23ada3879d
+			defaultHierarchy: LocalDateTable_3916c78b-5e57-465d-b158-e74531983e5c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bfca929-694f-4a14-8cea-e7a4cf98e9c9
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a0f9354-ca3b-4bac-897a-8169c4c6d7f8
+		summarizeBy: sum
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodigoUsuario
+		dataType: string
+		lineageTag: 721b964e-4245-4d9d-a84c-f95a1e116ffc
+		summarizeBy: none
+		sourceColumn: CodigoUsuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoMonitor
+		dataType: int64
+		formatString: 0
+		lineageTag: 346d3e21-518e-4acb-8af5-aa74e520e407
+		summarizeBy: sum
+		sourceColumn: TipoMonitor
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeTipoMonitor
+		dataType: string
+		lineageTag: a6b33f0e-a378-4990-980d-a14e5dc13e44
+		summarizeBy: none
+		sourceColumn: NomeTipoMonitor
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeCompleto
+		dataType: string
+		lineageTag: c5bf8e72-ad3e-47d0-bdb6-9712c9a17a2c
+		summarizeBy: none
+		sourceColumn: NomeCompleto
+
+		annotation SummarizationSetBy = Automatic
+
+	column CPF
+		dataType: string
+		lineageTag: 0c880f9a-1b41-4105-acc5-8847336e1e53
+		summarizeBy: none
+		sourceColumn: CPF
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataNascimento
+		dataType: string
+		lineageTag: e2904d6f-a26d-47f3-bd0a-05f704308f22
+		summarizeBy: none
+		sourceColumn: DataNascimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Identificador
+		dataType: string
+		lineageTag: 74cea8e8-7fd9-49c5-82ee-81c0eb9b475f
+		summarizeBy: none
+		sourceColumn: Identificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeCracha
+		dataType: string
+		lineageTag: 9607cc6c-319d-478d-89a5-1c1dbc0401e6
+		summarizeBy: none
+		sourceColumn: NomeCracha
+
+		annotation SummarizationSetBy = Automatic
+
+	column DoseMes
+		dataType: string
+		lineageTag: b6e0bf2d-8291-402e-ba2f-cf1077e4e871
+		summarizeBy: none
+		sourceColumn: DoseMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grandeza
+		dataType: string
+		lineageTag: 50e7a7e1-ffdb-452f-b957-949a81ba713c
+		summarizeBy: none
+		sourceColumn: Grandeza
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dataset = m
+		mode: import
+		source =
+				let
+				    Fonte = Python.Execute("import requests#(lf)import pandas as pd#(lf)import base64#(lf)from datetime import datetime#(lf)#(lf)# Configurações#(lf)login = ""V043""#(lf)chave = ""6f937c12b71f47a3a76104c159e38105""#(lf)#(lf)codigos_setor = [""V02Y"", ""VS40"", ""V043"", ""V044"", ""V045"", ""V046"", ""V047""]#(lf)#(lf)# Anos e meses até o mês anterior ao atual#(lf)ano_atual = datetime.now().year#(lf)mes_atual = datetime.now().month#(lf)#(lf)anos = list(range(2019, ano_atual + 1))  # do primeiro ano que você quiser até o atual#(lf)meses = list(range(1, 13))#(lf)#(lf)# Credenciais#(lf)credenciais = f""{login}:{chave}""#(lf)token = base64.b64encode(credenciais.encode()).decode()#(lf)headers = {""Authorization"": f""Basic {token}""}#(lf)#(lf)# Lista para guardar resultados#(lf)registros = []#(lf)#(lf)# Loop em setores, anos e meses#(lf)for setor in codigos_setor:#(lf)    for ano in anos:#(lf)        for mes in meses:#(lf)            # Evita meses futuros#(lf)            if (ano > ano_atual) or (ano == ano_atual and mes >= mes_atual):#(lf)                continue#(lf)#(lf)            url = f""https://areacliente.prorad.com.br/ACP/api/v1/DosesMes/{setor}/{ano}/{mes}""#(lf)            try:#(lf)                r = requests.get(url, headers=headers)#(lf)                if r.status_code == 200:#(lf)                    dados = r.json()#(lf)                    for dose in dados.get(""Doses"", []):#(lf)                        registros.append({#(lf)                            ""CodigoSetor"": dados.get(""CodigoSetor""),#(lf)                            ""NomeSetor"": dados.get(""NomeSetor""),#(lf)                            ""PeriodoInicio"": dados.get(""PeriodoInicio""),#(lf)                            ""PeriodoFim"": dados.get(""PeriodoFim""),#(lf)                            ""Ano"": ano,#(lf)                            ""Mes"": mes,#(lf)                            **dose#(lf)                        })#(lf)            except Exception as e:#(lf)                print(f""Erro em {setor}/{ano}/{mes}: {e}"")#(lf)#(lf)# Converte para DataFrame#(lf)df = pd.DataFrame(registros)#(lf)#(lf)# Resultado para o Power BI#(lf)dataset = df"),
+				    dataset1 = Fonte{[Name="dataset"]}[Value],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(dataset1,{{"CodigoSetor", type text}, {"NomeSetor", type text}, {"PeriodoInicio", type date}, {"PeriodoFim", type date}, {"Ano", Int64.Type}, {"Mes", Int64.Type}, {"CodigoUsuario", type text}, {"TipoMonitor", Int64.Type}, {"NomeTipoMonitor", type text}, {"NomeCompleto", type text}, {"CPF", type text}, {"DataNascimento", type text}, {"Identificador", type text}, {"NomeCracha", type text}, {"DoseMes", type text}, {"Grandeza", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

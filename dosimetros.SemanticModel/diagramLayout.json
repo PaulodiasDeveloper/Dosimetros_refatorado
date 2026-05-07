@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 732.29390046226217
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 811.2659231580476,
+            "y": 824.860376201161
+          },
+          "nodeIndex": "dCalendario",
+          "nodeLineageTag": "5e607ecd-3c58-4ee3-befe-475b4cddfb2e",
+          "size": {
+            "height": 522,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1634.783156087407,
+            "y": 0
+          },
+          "nodeIndex": "dataset",
+          "nodeLineageTag": "a9de096c-63b7-4131-a545-d0fb304ccfbc",
+          "size": {
+            "height": 489,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 900.60511057309111,
+            "y": 1514.1723393095583
+          },
+          "nodeIndex": "Tabela 2 (TIMS)",
+          "nodeLineageTag": "6de35f04-1c68-47be-82da-5de4015e89d4",
+          "size": {
+            "height": 576.54456347923724,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1685.9264908060902,
+            "y": 800.1682165403156
+          },
+          "nodeIndex": "_medidas_relatorio",
+          "nodeLineageTag": "8c4069f8-8ec5-439b-a66b-ec86eb43842e",
+          "size": {
+            "height": 613.31385043518355,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1246.8638298523222,
+            "y": 170.38027578647834
+          },
+          "nodeIndex": "_medidasR226",
+          "nodeLineageTag": "7e10bf04-a503-4356-a4c0-a317a5d975e7",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1237.6449770345785,
+            "y": 298.80915388223809
+          },
+          "nodeIndex": "_medidas_µSv/h",
+          "nodeLineageTag": "8b5731a9-ec7d-4d33-be6d-1308229c416c",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1263.6185873755555,
+            "y": 701.76852872464326
+          },
+          "nodeIndex": "Tabela 1 (Macaé)",
+          "nodeLineageTag": "536876a5-25b8-4807-916f-fbe700721d2a",
+          "size": {
+            "height": 656.993891036833,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1254.6919220010432,
+            "y": 0
+          },
+          "nodeIndex": "Medidas para análise de correlação Ra-226 vs Taxa de Dose",
+          "nodeLineageTag": "74147506-c468-4e0d-b21e-814a206ec8ab",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1665.7047783934011,
+            "y": 551.46400083512731
+          },
+          "nodeIndex": "_regressaoLinear",
+          "nodeLineageTag": "d74e7aae-d160-4c76-ab3b-abd33f0b1f4b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 307.61401285466275,
+            "y": 1177.9737399048349
+          },
+          "nodeIndex": "Dose_Final",
+          "nodeLineageTag": "93247f18-e3ca-4ba0-a449-884f59097cee",
+          "size": {
+            "height": 530.23644792927075,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 355.29202004620436,
+            "y": 493.34994099621042
+          },
+          "nodeIndex": "Doses_Historico",
+          "nodeLineageTag": "6cfd8ea7-3dac-410d-bb30-73f9dad0e104",
+          "size": {
+            "height": 514.00832825143664,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 808.67301918359738,
+            "y": 235.72854111059451
+          },
+          "nodeIndex": "Doses_Recente",
+          "nodeLineageTag": "3d4194fa-e42c-4932-ab51-ce4aae321f78",
+          "size": {
+            "height": 520.09387313062439,
+            "width": 234
+          },
+          "zIndex": 12
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 98.5942938407975,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

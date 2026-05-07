@@ -1,0 +1,32 @@
+table 'Medidas para análise de correlação Ra-226 vs Taxa de Dose'
+	lineageTag: 74147506-c468-4e0d-b21e-814a206ec8ab
+
+	measure 'Amostras até 8 Bq/g com Dose ≤ 5µSv/h' =
+			
+			CALCULATE(
+			    COUNTROWS('Tabela 1 (Macaé)'),
+			    'Tabela 1 (Macaé)'[Resultado Ra-226 (Bq/g)] <= 8,
+			    'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] <= 5
+			)
+		formatString: 0
+		lineageTag: 607b97bf-594f-4b65-b01b-a2bf419ef2a7
+
+	column 'Coluna 1'
+		dataType: string
+		lineageTag: 05f954d4-a8d1-4096-9539-8ddb504f7f00
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas para análise de correlação Ra-226 vs Taxa de Dose' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

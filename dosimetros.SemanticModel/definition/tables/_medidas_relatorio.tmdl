@@ -1,0 +1,225 @@
+table _medidas_relatorio
+	lineageTag: 8c4069f8-8ec5-439b-a66b-ec86eb43842e
+
+	measure 'Total Registros' = COUNTROWS('Dose_Final')
+		formatString: 0
+		lineageTag: ff24c8cd-1e13-4dc1-967b-59d674893f37
+
+	measure 'Ano Atual' = SELECTEDVALUE('Dose_Final'[Ano])
+		lineageTag: ed70a60f-8fed-4877-a764-65191ee60693
+
+	measure 'Registros Ano Anterior' =
+			
+			VAR AnoSelecionado = [Ano Atual]
+			VAR AnoAnterior = AnoSelecionado - 1
+			RETURN
+			    CALCULATE(
+			        [Total Registros],
+			        'Dose_Final'[Ano] = AnoAnterior
+			    )
+		formatString: 0
+		lineageTag: a4d747e2-6e2a-45f4-b68c-e1ae738a2d6c
+
+	measure 'Crescimento Anual' =
+			
+			VAR AnoSelecionado = [Ano Atual]
+			VAR RegistrosAtuais = CALCULATE([Total Registros], 'Dose_Final'[Ano] = AnoSelecionado)
+			VAR RegistrosAnteriores = [Registros Ano Anterior]
+			RETURN
+			    IF(
+			        RegistrosAnteriores > 0 && AnoSelecionado > MIN('Dose_Final'[Ano]),
+			        DIVIDE(RegistrosAtuais - RegistrosAnteriores, RegistrosAnteriores),
+			        BLANK()
+			    )
+		lineageTag: 67d341a1-c5b2-4572-b62e-4c47b6a17dbd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DoseMes_Label =
+			
+			VAR dose = SELECTEDVALUE(Dose_Final[DoseMes])
+			VAR temBG = CALCULATE(COUNTROWS(Dose_Final), Dose_Final[DoseMes] = "BG")
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        temBG > 0, "Valor BG",
+			        dose = "NE", "Não Estimado",
+			        dose = "ND", "Não Detectado",
+			        dose = "NR", "Não Registrado",
+			        NOT ISERROR(VALUE(dose)), FORMAT(VALUE(dose), "0.0"),
+			        dose
+			    )
+		formatString: 0
+		lineageTag: 22a1967c-785c-4377-879d-6e8afefca313
+
+	measure Soma_Doses = SUM(Dose_Final[DoseMes])
+		formatString: 0
+		lineageTag: cda0f904-0b28-47fa-8789-785fc7946670
+
+	measure 'Nesse tbmValor_Maximo' = MAX(Dose_Final[DoseMes])
+		formatString: 0.0
+		lineageTag: 8d120bac-02da-46aa-87df-0860decd5e07
+
+	measure 'Eixo Y (máximo) dinâmico' = ```
+			
+			VAR vTabela = ALLSELECTED(dCalendario[Mês Abrev],dCalendario[Mês Abrev])
+			
+			VAR vValor_maximo = 
+			MAXX(vTabela, [Soma_Doses])
+			
+			VAR vDeslocamento = 1.5
+			
+			return
+			    vValor_maximo * vDeslocamento
+			```
+		lineageTag: fcba821a-7911-41d6-aa20-08df3b8eaf45
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Qtd_Acima_De_Zero_Texto =
+			
+			VAR Resultado =
+			    CALCULATE(
+			        COUNTROWS('Dose_Final'),
+			        'Dose_Final'[DoseMes] > 0
+			    )
+			RETURN
+			IF(
+			    Resultado = 0,
+			    "Sem registro",
+			    Resultado
+			)
+		formatString: 0
+		lineageTag: c443675f-73a1-4918-ae43-4e3e59c06fd0
+
+	measure Valor_Minimo_Acima_Zero_Texto =
+			
+			VAR Resultado =
+			    CALCULATE(
+			        MIN('Dose_Final'[DoseMes]),
+			        'Dose_Final'[DoseMes] > 0
+			    )
+			RETURN
+			IF(
+			    ISBLANK(Resultado),
+			    "Sem Resgistro",
+			    Resultado
+			)
+		formatString: 0.0
+		lineageTag: 68613fb0-2bbe-43f3-a7fe-d9f807c1144d
+
+	measure 'Eixo Y (máximo) dinâmico_linha' = ```
+			
+			VAR vTabela = ALLSELECTED(dCalendario[Mês Abrev],dCalendario[Mês Abrev])
+			
+			VAR vValor_maximo = 
+			MAXX(vTabela, [Soma_Doses])
+			
+			VAR vDeslocamento = 2.0
+			
+			return
+			    vValor_maximo * vDeslocamento
+			```
+		lineageTag: 2ba4004a-79ce-4139-9fc5-fe858863dc20
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Soma_Dose = CALCULATE(SUM((Dose_Final[DoseMes])))
+		formatString: 0.0
+		lineageTag: 1d9e70a7-2d03-4dfb-a586-e4e7e33cdadf
+
+	measure Dose_YoY =
+			
+			CALCULATE(
+			    [Soma_Dose],
+			    SAMEPERIODLASTYEAR(dCalendario[Data])
+			)
+		lineageTag: e1b1b207-8f9d-40b9-86a0-2af3c6ba76cf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Evolucao_YoY =
+			
+			DIVIDE(
+			    [Soma_Dose]-[Dose_YoY],
+			    [Dose_YoY],
+			    0)
+		lineageTag: 07f3abd5-000f-4fd2-8d88-8e3166115cb1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure emoji = 0 --"✅", "🔴"
+		formatString: 0
+		lineageTag: 51812492-88fc-42bb-ab29-2060c169dbed
+
+	measure Cor_fonte =
+			
+			if([Evolucao_YoY]>=0,"Green","Red")
+		lineageTag: 330221d6-5c86-4d1d-8a90-98b40162f2b8
+
+	measure Maximo_Linha_Perc = ```
+			
+			    MAXX(
+			        Dose_Final, -- Substitua 'SuaTabela' pelo nome da tabela que contém [valor_venda]
+			        [Soma_Dose]
+			    ) * 20.0
+			```
+		lineageTag: 1aee09f2-5e42-4992-bd2f-4618337c4f5d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Dose_MoM =
+			
+			CALCULATE(
+			    [Soma_Dose],
+			    DATEADD(dCalendario[Data], -1, MONTH) -- Move o contexto de data em -1 Mês
+			)
+		lineageTag: bf39388a-f442-449a-bee8-111cd4ad82dc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Evolucao_MoM =
+			
+			DIVIDE(
+			    [Soma_Dose] - [Dose_MoM],
+			    [Dose_MoM],
+			    0
+			)
+		lineageTag: 57edc013-9ad4-4d47-9024-8730403ce943
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Dose_Individual = MAX(Dose_Final[DoseMes])
+		lineageTag: 38b556b8-44b3-42c9-9710-47d8324b728f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TextoAtualizacaoHora =
+			
+			VAR DataAtual = MAX('UltimaAtualizacao'[UltimaAtualizacao])
+			RETURN
+			"Atualizado em: " & FORMAT(DataAtual, "dd/MM/yyyy HH:mm")
+		lineageTag: 48d23fe0-5a2f-4d16-a795-5cc26ccfbcba
+
+	column 'Coluna 1'
+		dataType: string
+		isHidden
+		lineageTag: 6f753e33-41af-4805-8dd3-8fbe1c2d67d5
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _medidas_relatorio = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

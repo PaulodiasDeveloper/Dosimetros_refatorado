@@ -1,0 +1,166 @@
+table Dose_Final
+	lineageTag: 93247f18-e3ca-4ba0-a449-884f59097cee
+
+	column CodigoSetor
+		dataType: string
+		lineageTag: 11bfbb66-cbd7-445f-98c6-664356ad1c33
+		summarizeBy: none
+		sourceColumn: CodigoSetor
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeSetor
+		dataType: string
+		lineageTag: 3af37837-5f77-47a3-805a-39923449c29e
+		summarizeBy: none
+		sourceColumn: NomeSetor
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodoInicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f1fdf22e-5d62-410c-a371-3c0ff20fec1c
+		summarizeBy: none
+		sourceColumn: PeriodoInicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PeriodoFim
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 63412122-fba0-4e7f-aa05-e3209b2f93f0
+		summarizeBy: none
+		sourceColumn: PeriodoFim
+
+		variation Variation
+			isDefault
+			relationship: 2825be0f-65c6-47f6-822e-3ee5be2d4d12
+			defaultHierarchy: LocalDateTable_533487cd-bb1e-4def-b91f-35f4bb3889c8.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: string
+		lineageTag: 652de97a-3c65-49ba-bdf3-cc6d50d97067
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: string
+		lineageTag: 453213ba-f583-4990-a229-8be80109d41a
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodigoUsuario
+		dataType: string
+		lineageTag: 58b793bb-9271-461b-80c4-788ca5393415
+		summarizeBy: none
+		sourceColumn: CodigoUsuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoMonitor
+		dataType: string
+		lineageTag: c1e95473-314c-456d-9fa0-15559259c8d5
+		summarizeBy: none
+		sourceColumn: TipoMonitor
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeTipoMonitor
+		dataType: string
+		lineageTag: eaf0bb62-5bca-4551-a37d-778e99415ce0
+		summarizeBy: none
+		sourceColumn: NomeTipoMonitor
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeCompleto
+		dataType: string
+		lineageTag: adbdaf57-c92c-4a6b-8de1-a3439d8015c6
+		summarizeBy: none
+		sourceColumn: NomeCompleto
+
+		annotation SummarizationSetBy = Automatic
+
+	column CPF
+		dataType: string
+		lineageTag: 64557d6d-2c74-4312-918f-d5576c694aec
+		summarizeBy: none
+		sourceColumn: CPF
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataNascimento
+		dataType: string
+		lineageTag: 48934139-17e1-4451-95a4-205a96213fdf
+		summarizeBy: none
+		sourceColumn: DataNascimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Identificador
+		dataType: string
+		lineageTag: 872064f8-67a5-4ceb-9379-600780694384
+		summarizeBy: none
+		sourceColumn: Identificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeCracha
+		dataType: string
+		lineageTag: 4d598789-1222-47bc-b5e9-1f28cad8b6ee
+		summarizeBy: none
+		sourceColumn: NomeCracha
+
+		annotation SummarizationSetBy = Automatic
+
+	column DoseMesOriginal
+		dataType: string
+		lineageTag: 4a10a95a-b3bc-487e-92b4-5978506ab3cc
+		summarizeBy: none
+		sourceColumn: DoseMesOriginal
+
+		annotation SummarizationSetBy = Automatic
+
+	column DoseMes
+		dataType: double
+		lineageTag: 4aeafc5b-00b2-4905-977c-1dcdbdd56188
+		summarizeBy: sum
+		sourceColumn: DoseMes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Grandeza
+		dataType: string
+		lineageTag: 00bf063e-90b1-4ffa-9ad0-f61b29898595
+		summarizeBy: none
+		sourceColumn: Grandeza
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dose_Final = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.Combine({Doses_Historico, Doses_Recente}),
+				    SemDuplicados = Table.Distinct(Fonte, {"CodigoSetor", "Ano", "Mes", "CodigoUsuario", "TipoMonitor"}),
+				    Ordenado = Table.Sort(SemDuplicados, {{"Ano", Order.Descending}, {"Mes", Order.Descending}})
+				in
+				    Ordenado
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

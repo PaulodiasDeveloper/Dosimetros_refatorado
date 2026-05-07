@@ -1,0 +1,345 @@
+table _medidas_µSv/h
+	lineageTag: 8b5731a9-ec7d-4d33-be6d-1308229c416c
+
+	measure 'Taxa Dose ≤ 1µSv/h' = ```
+			
+			VAR Contagem = 
+			    CALCULATE(
+			        COUNTROWS('Tabela 1 (Macaé)'),
+			        FILTER(
+			            'Tabela 1 (Macaé)',
+			            'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] <= 1
+			        )
+			    )
+			RETURN
+			    IF(Contagem = 0, "Sem registro", FORMAT(Contagem, "#,##0"))
+			```
+		lineageTag: fe58699d-cf00-4474-851f-5df9548f2abd
+
+	measure 'Taxa Dose ≥ 2 ≤ 3.0 µSv/h' = ```
+			
+			VAR Contagem = 
+			    CALCULATE(
+			        COUNTROWS('Tabela 1 (Macaé)'),
+			        FILTER(
+			            'Tabela 1 (Macaé)',
+			            'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] >= 2 &&
+			            'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] <= 3
+			        )
+			    )
+			RETURN
+			    IF(Contagem = 0, "Sem registro", FORMAT(Contagem, "#,##0"))
+			```
+		lineageTag: ce7a6ab2-5dc8-465c-9680-f76b7e3b4487
+
+	measure 'Taxa Dose ≥ 3 ≤ 4.0 µSv/h' = ```
+			
+			VAR Contagem = 
+			    CALCULATE(
+			        COUNTROWS('Tabela 1 (Macaé)'),
+			        FILTER(
+			            'Tabela 1 (Macaé)',
+			            'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] >= 3 &&
+			            'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] <= 4
+			        )
+			    )
+			RETURN
+			    IF(Contagem = 0, "Sem registro", FORMAT(Contagem, "#,##0"))
+			```
+		lineageTag: c40208b2-2fa5-47b7-a4bb-de8e7e6bff03
+
+	measure 'Taxa Dose > 1.5 ≤ 2.0 µSv/h' = ```
+			
+			VAR Contagem = 
+			    CALCULATE(
+			        COUNTROWS('Tabela 1 (Macaé)'),
+			        FILTER(
+			            'Tabela 1 (Macaé)',
+			            'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] >= 1.5 &&
+			            'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] <= 2.0
+			        )
+			    )
+			RETURN
+			    IF(Contagem = 0, "Sem registro", FORMAT(Contagem, "#,##0"))
+			```
+		lineageTag: e4213787-0f9f-4549-9558-1300b8475db5
+
+	measure '% > 5µSv/h' =
+			
+			DIVIDE(
+			    [Taxa Dose ≥ 2 ≤ 3.0 µSv/h],
+			    [Total de Amostras], 0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4a50ff90-760a-440c-8112-3ca63ce33584
+
+	measure '% ≤ 5µSv/h' =
+			
+			DIVIDE(
+			    [Taxa Dose ≤ 1µSv/h],
+			    [Total de Amostras], 0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: db50159e-e8ad-4e9c-9622-8a6269f952a7
+
+	measure MedidaTaxaDoseMaxima = ```
+			SUM('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)]) 
+			```
+		lineageTag: 28485adf-66ea-4508-90c5-f09bcdf38cfc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total de Amostras' = COUNTROWS('Tabela 1 (Macaé)')
+		formatString: 0
+		lineageTag: 252b1c41-a87d-409c-b560-1a7df423e6f8
+
+	measure 'Média Dose' = AVERAGE('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)])
+		lineageTag: 5de52a2d-9987-47e4-a90a-1b862e48c078
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Mediana Dose' = MEDIAN('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)])
+		lineageTag: cf7163b3-033f-42cd-97bc-1ac65b8d28a8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Desvio Padrão Dose' = STDEV.P('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)])
+		lineageTag: 79b16a2d-1775-4082-8967-47503fafa48a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Contagem por Faixa Medida' = ```
+			
+			VAR FaixaSelecionada = 
+			    SWITCH(
+			        TRUE(),
+			        SELECTEDVALUE('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)]) < 1, "0-1 µSv/h",
+			        SELECTEDVALUE('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)]) < 2, "1-2 µSv/h",
+			        SELECTEDVALUE('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)]) < 3, "2-3 µSv/h",
+			        SELECTEDVALUE('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)]) < 4, "3-4 µSv/h",
+			        "≥4 µSv/h"
+			    )
+			RETURN
+			    CALCULATE(
+			        COUNTROWS('Tabela 1 (Macaé)'),
+			        FILTER(
+			            ALL('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)]),
+			            SWITCH(
+			                TRUE(),
+			                'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] < 1, "0-1 µSv/h",
+			                'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] < 2, "1-2 µSv/h",
+			                'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] < 3, "2-3 µSv/h",
+			                'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] < 4, "3-4 µSv/h",
+			                "≥4 µSv/h"
+			            ) = FaixaSelecionada
+			        )
+			    )
+			```
+		formatString: 0
+		lineageTag: f2436227-3c63-4a71-81fc-65e3b261edf4
+
+	measure 'Frequência Valor' = ```
+			
+			COUNTROWS (
+			    FILTER (
+			        'Tabela 1 (Macaé)',
+			        'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] = SELECTEDVALUE('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)])
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 6e34177b-9326-434a-ab02-9a6d857e2607
+
+	measure 'Máxima Dose' = MAX('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)])
+		lineageTag: 50cf33c2-0b79-4467-826a-24ceab0095b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Mínima Dose' = MIN('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)])
+		lineageTag: 6688d313-f545-464a-adab-ecacb147382c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P90 Dose' =
+			
+			PERCENTILEX.INC(
+			    'Tabela 1 (Macaé)',
+			    'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)],
+			    0.90
+			)
+		lineageTag: d56900b5-f368-4e92-8b01-875f0adebfa7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P95 Dose' =
+			
+			PERCENTILEX.INC(
+			    'Tabela 1 (Macaé)',
+			    'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)],
+			    0.95
+			)
+		lineageTag: 784b1b3f-a2be-4611-894e-7598d1aa3e50
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P99 Dose' =
+			
+			PERCENTILEX.INC(
+			    'Tabela 1 (Macaé)',
+			    'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)],
+			    0.99
+			)
+		lineageTag: ffc7404e-a1c7-4762-b9a9-120716e47b62
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Taxa Dose' =
+			
+			COUNT(
+			    'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)]
+			)
+		formatString: 0
+		lineageTag: 9e6b548e-099c-4122-aca4-40f1d5a66e13
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Contagem Mês' = COUNT('Tabela 1 (Macaé)'[Data da análise])
+		formatString: 0
+		lineageTag: 7c6c703e-ae89-4ddf-8153-6fa95d0b5f6d
+
+	measure 'Taxa Dose ≥ 4 ≤ 5.0 µSv/h' = ```
+			
+			VAR Contagem = 
+			    CALCULATE(
+			        COUNTROWS('Tabela 1 (Macaé)'),
+			        FILTER(
+			            'Tabela 1 (Macaé)',
+			            'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] >= 4 &&
+			            'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] <= 5
+			        )
+			    )
+			RETURN
+			    IF(Contagem = 0, "Sem registro", FORMAT(Contagem, "#,##0"))
+			```
+		lineageTag: b942e410-d9ca-4ced-8f67-e51fa7fa587b
+
+	measure 'Taxa Dose ≥ 5 ≤ 10µSv/h' = ```
+			
+			VAR Contagem = 
+			    CALCULATE(
+			        COUNTROWS('Tabela 1 (Macaé)'),
+			        FILTER(
+			            'Tabela 1 (Macaé)',
+			            'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] >= 5 &&
+			            'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] <= 10
+			    )
+			)
+			RETURN
+			    IF(Contagem=0, "Sem registro", FORMAT(Contagem, "#,##0"))
+			```
+		lineageTag: 0a57ad17-a5af-4033-8a97-3c9229caa052
+
+	measure 'Eixo Y (máximo) dinâmico_µSv/h' = ```
+			
+			VAR vTabela = ALLSELECTED(dCalendario[Mês Abrev],dCalendario[Mês Abrev])
+			
+			VAR vValor_maximo = 
+			MAXX(vTabela, [Total Taxa Dose])
+			
+			VAR vDeslocamento = 4.5
+			
+			return
+			    vValor_maximo * vDeslocamento
+			```
+		lineageTag: 4c3ede14-fdf1-4fff-b0b5-c4eb6ca8928b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total_µSv/h =
+			
+			CALCULATE(
+			    COUNTROWS('Tabela 1 (Macaé)'),
+			    FILTER(
+			        'Tabela 1 (Macaé)',
+			        NOT(ISBLANK('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)])) &&
+			        ISNUMBER('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)])
+			    )
+			)
+		formatString: 0
+		lineageTag: 57f57183-5132-44dd-8914-58125367607b
+
+	measure 'Frequencia Taxa Dose' = ```
+			
+			VAR ValorAtual = SELECTEDVALUE('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)])
+			RETURN
+			CALCULATE(
+			    COUNTROWS('Tabela 1 (Macaé)'),
+			    'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] = ValorAtual
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 0c588676-8e09-4c20-b55c-c8b006c1a6a3
+
+	measure 'Total Dose µSv/h' = ```
+			
+			CALCULATE (
+			    COUNT ( 'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] ),
+			    ALLEXCEPT ( 'Tabela 1 (Macaé)','Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)])
+			)
+			
+			```
+		formatString: 0
+		lineageTag: d2055e25-d8ce-4bf1-a5c8-550f7b90c2cf
+
+	measure Frequencia_µSv/h = ```
+			
+			IF(
+			    HASONEVALUE( 'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] ),
+			    VAR sel = VALUES( 'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)])
+			    RETURN
+			        CALCULATE( COUNTROWS( 'Tabela 1 (Macaé)'), 'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] = sel ),
+			    -- Caso haja mais de 1 valor no contexto (ex.: Totais), retorna total geral:
+			    COUNTROWS('Tabela 1 (Macaé)')
+			)
+			
+			```
+		lineageTag: 1b7b41bf-d6c0-4a24-8bed-ab9d926e5b72
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Contagem Única (µSv/h)' = ```
+			
+			    DISTINCTCOUNT('Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)])
+			```
+		formatString: 0
+		lineageTag: 63a31f24-d8a7-4ca8-9952-9a7b3a8ade76
+
+	measure 'Taxa Dose < 5 µSv/h' = ```
+			
+			VAR Contagem = 
+			    CALCULATE(
+			        COUNTROWS('Tabela 1 (Macaé)'),
+			        FILTER(
+			            'Tabela 1 (Macaé)',
+			            'Tabela 1 (Macaé)'[Taxa de Dose Máxima (µSv/h)] <= 5
+			        )
+			    )
+			RETURN
+			    IF(Contagem = 0, "Sem registro", FORMAT(Contagem, "#"))
+			```
+		lineageTag: 0d7d044e-4126-484f-a60d-d0807dfaaa62
+
+	partition _medidas_µSv/h = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
